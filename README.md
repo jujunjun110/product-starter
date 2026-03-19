@@ -34,46 +34,9 @@ Claude Code への指示だけでプロダクトを構築できるスタータ�
 
 ## はじめかた
 
-### 前提条件
-
-- Node.js 20+
-- pnpm 9+
-- Docker（ローカル Supabase 用）
-- [Supabase CLI](https://supabase.com/docs/guides/cli)
-
 ### セットアップ
 
-```bash
-# 1. 依存パッケージをインストール
-pnpm install
-
-# 2. ローカル Supabase を起動
-supabase init
-supabase start
-
-# 3. 環境変数ファイルを作成
-cat > apps/webapp/.env.local << 'EOF'
-DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
-DIRECT_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
-EOF
-
-# 4. DBマイグレーションを実行
-pnpm db:migrate
-
-# 5. 開発サーバーを起動
-pnpm dev
-```
-
-http://localhost:3000 でアプリが起動します。
-
-### AI機能を有効にする（オプション）
-
-`ANTHROPIC_API_KEY` を設定すると、Claude APIを使ったジョーク生成が有効になります。
-未設定の場合はStub（固定値）で動作します。
-
-```bash
-echo 'ANTHROPIC_API_KEY="your-api-key"' >> apps/webapp/.env.local
-```
+Claude Code で `/init-pj` を実行してください。前提ツールのインストールからDB構築まで自動で行います。
 
 ## 使い方
 
@@ -111,4 +74,13 @@ apps/webapp/src/
 │   └── presentation/       # DI組み立て、データ取得、Server Actions
 └── frontend/
     └── components/         # UIコンポーネント
+```
+
+## サンプル実装について
+
+初期状態では Claude API を使ったジョーク生成機能がサンプルとして含まれています。
+`ANTHROPIC_API_KEY` を設定すると API 経由で動作し、未設定の場合は Stub（固定値）で動作します。
+
+```bash
+echo 'ANTHROPIC_API_KEY="your-api-key"' >> apps/webapp/.env.local
 ```
