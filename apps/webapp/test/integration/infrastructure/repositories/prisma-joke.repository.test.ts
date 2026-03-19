@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-// Integration テストは INTEGRATION_TEST=true + DATABASE_URL が設定されている場合のみ実行
-const shouldRun = process.env.INTEGRATION_TEST === 'true' && process.env.DATABASE_URL;
+// Integration テストは INTEGRATION_TEST=true の場合のみ実行
+const shouldRun = process.env.INTEGRATION_TEST === 'true';
 
 describe.skipIf(!shouldRun)('PrismaJokeRepository', () => {
 	it('Jokeの保存と取得ができる', async () => {
