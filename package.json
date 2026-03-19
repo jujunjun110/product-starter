@@ -25,7 +25,9 @@
 	"devDependencies": {
 		"@biomejs/biome": "^1.9",
 		"knip": "^5.85.0",
-		"simple-git-hooks": "^2.13.1"
+		"simple-git-hooks": "^2.13.1",
+		"supabase": "^2.81.3",
+		"vercel": "^50.33.1"
 	},
 	"pnpm": {
 		"onlyBuiltDependencies": [
@@ -35,7 +37,11 @@
 			"esbuild",
 			"prisma",
 			"sharp",
-			"simple-git-hooks"
+			"simple-git-hooks",
+			"supabase"
+		],
+		"ignoredBuiltDependencies": [
+			"supabase"
 		]
 	}
 }

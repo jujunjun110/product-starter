@@ -42,29 +42,30 @@ Mac をクリーンインストールした直後の人でもプロジェクト�
 
 > Docker Desktop は GUI インストールが必要なため、自動インストールは行わない。
 
-### Step 5: Supabase CLI
-
-`supabase --version` で確認する。未インストールの場合:
-
-- `brew install supabase/tap/supabase` でインストールする
-
-### Step 6: 依存パッケージのインストール
+### Step 5: 依存パッケージのインストール
 
 `node_modules/` が存在するか確認する。なければ `pnpm install` を実行する。
 
-### Step 7: Supabase の初期化と起動
+インストール後、`pnpm supabase --version` を実行して Supabase CLI が使えるか確認する。
+エラーになる場合はビルドスクリプトが未許可なので、ユーザーに以下を案内して **終了する**:
 
-1. `supabase/config.toml` が存在しない場合のみ `supabase init` を実行する（対話プロンプトにはすべて N で回答）
+- 「ターミナルで `pnpm approve-builds` を実行して、supabase にチェックを入れてください。完了後にもう一度このコマンドを実行してください」
+
+> `pnpm approve-builds` はインタラクティブなプロンプトのため、自動実行できない。
+
+### Step 6: Supabase の初期化と起動
+
+1. `supabase/config.toml` が存在しない場合のみ `pnpm supabase init` を実行する（対話プロンプトにはすべて N で回答）
 2. `project_id` の設定: リポジトリのディレクトリ名から自動でプロジェクト名を提案し、ユーザーに確認する（AskUserQuestion を使う）。
    - 例: ディレクトリ名が `my-awesome-app` なら「プロジェクト名を `my-awesome-app` にしますか？変更する場合は入力してください」と聞く
    - 確定した名前で `supabase/config.toml` の `project_id` を更新する
    - `project_id` は英数字とハイフンのみ（スペースやアンダースコアはハイフンに変換する）
-3. `supabase start` を実行する。ポート競合エラーが出た場合は:
+3. `pnpm supabase start` を実行する。ポート競合エラーが出た場合は:
    - `supabase/config.toml` 内の全ポートを **+1000** ずつオフセットする（例: 54321 → 55321）
    - 対象ポート: `[api] port`, `[db] port`, `[db] shadow_port`, `[db.pooler] port`, `[studio] port`, `[inbucket] port`, `[analytics] port`, `[edge_runtime] inspector_port`
-   - 再度 `supabase start` を試みる（最大3回）
+   - 再度 `pnpm supabase start` を試みる（最大3回）
 
-### Step 8: `.env.local` の生成
+### Step 7: `.env.local` の生成
 
 `apps/webapp/.env.local` を作成する。DB ポートは `supabase/config.toml` の `[db] port` の値を使う。
 
@@ -75,7 +76,7 @@ DIRECT_URL="postgresql://postgres:postgres@127.0.0.1:{db_port}/postgres"
 
 既に `.env.local` が存在する場合は、`DATABASE_URL` と `DIRECT_URL` の行だけ更新し、他の環境変数（`ANTHROPIC_API_KEY` 等）は保持する。
 
-### Step 9: マイグレーション実行
+### Step 8: マイグレーション実行
 
 環境変数を export してから実行する。
 
@@ -87,7 +88,7 @@ cd apps/webapp && pnpm prisma migrate dev --name init
 
 既にマイグレーション済みの場合は `pnpm prisma migrate dev` のみ（`--name` なし）で差分適用する。
 
-### Step 10: シード投入
+### Step 9: シード投入
 
 同じ環境変数を export した状態で実行する。
 
@@ -95,7 +96,7 @@ cd apps/webapp && pnpm prisma migrate dev --name init
 pnpm prisma db seed
 ```
 
-### Step 11: 動作確認
+### Step 10: 動作確認
 
 `pnpm dev` を起動して http://localhost:3000 にアクセスできることを確認する。
 
