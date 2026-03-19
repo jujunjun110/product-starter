@@ -40,8 +40,6 @@
 			"simple-git-hooks",
 			"supabase"
 		],
-		"ignoredBuiltDependencies": [
-			"supabase"
-		]
+		"ignoredBuiltDependencies": ["supabase"]
 	}
 }
