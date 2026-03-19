@@ -1,6 +1,7 @@
 {
 	"name": "product-starter",
 	"private": true,
+	"packageManager": "pnpm@10.18.1",
 	"scripts": {
 		"dev": "pnpm --filter webapp dev",
 		"build": "pnpm --filter webapp build",
