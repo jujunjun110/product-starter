@@ -6,7 +6,7 @@ import type { AiGateway } from '../../domain/gateways/ai.gateway';
  */
 export class StubAiGateway implements AiGateway {
 	constructor(
-		private readonly fixedResponse: string = 'これはスタブのジョークです。APIキーが設定されていないときに返されます。',
+		private readonly fixedResponse: string = 'AIに「人生の意味」を聞いたら、「42」と答えました。さすが、計算だけは得意です。\n\n※ これはAPIキー未設定時のサンプル応答です。本物のAIに接続するには、ANTHROPIC_API_KEY を設定してください。',
 	) {}
 
 	async generate(_params: {
